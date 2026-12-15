@@ -106,12 +106,12 @@ ensure_neovim_supported() {
       reason="unable to parse installed NeoVim version"
     else
       read -r major minor patch <<<"$(parse_nvim_semver "$nvim_version")"
-      if [[ "$major" -ge 10 ]]; then
+      if [[ "$major" -ge 12 ]]; then
         log_success "✓ NeoVim version: ${nvim_version} (supported)"
         return 0
       fi
       needs_install=1
-      reason="NeoVim ${nvim_version} detected (requires 0.10+)"
+      reason="NeoVim ${nvim_version} detected (requires 0.12+)"
     fi
   else
     needs_install=1
@@ -124,7 +124,7 @@ ensure_neovim_supported() {
     log_info "Installing supported NeoVim release (${target_atom})..."
     if ! sudo emerge --ask=n --oneshot --autounmask-write --autounmask-continue --binpkg-respect-use=y "$target_atom"; then
       log_error "✗ Failed to install ${target_atom}"
-      log_error "Please install NeoVim 0.10+ manually and rerun this script."
+      log_error "Please install NeoVim 0.12+ manually and rerun this script."
       exit 1
     fi
   fi

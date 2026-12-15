@@ -30,16 +30,16 @@ ensure_neovim_supported() {
   nvim_version="$(nvim --version 2>/dev/null | head -1 | grep -oP 'NVIM v\K[^\s]+' || true)"
   if [ -z "$nvim_version" ]; then
     log_error "✗ NeoVim is not installed or version could not be parsed."
-    echo -e "${YELLOW}Please install NeoVim 0.10+ (e.g., from https://github.com/neovim/neovim/releases or pre-built packages).${NC}"
+    echo -e "${YELLOW}Please install NeoVim 0.12+ (e.g., from https://github.com/neovim/neovim/releases or pre-built packages).${NC}"
     exit 1
   fi
 
   local major minor patch
   read -r major minor patch <<<"$(parse_nvim_semver "$nvim_version")"
-  if [ "$major" -lt 10 ]; then
-    log_error "✗ NeoVim 0.10+ is required, but found: $nvim_version"
+  if [ "$major" -lt 12 ]; then
+    log_error "✗ NeoVim 0.12+ is required, but found: $nvim_version"
     echo -e "${YELLOW}Debian/Ubuntu official repos may package older versions of NeoVim.${NC}"
-    echo -e "${YELLOW}You can obtain NeoVim 0.10+ via AppImage or from https://github.com/neovim/neovim/releases${NC}"
+    echo -e "${YELLOW}You can obtain NeoVim 0.12+ via AppImage or from https://github.com/neovim/neovim/releases${NC}"
     exit 1
   fi
   log_success "✓ NeoVim version: $nvim_version (supported)"

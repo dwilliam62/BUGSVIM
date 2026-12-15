@@ -201,7 +201,7 @@ Consulta [INSTALL.es.md](./INSTALL.es.md) e [INSTALL-SCRIPTS.es.md](./INSTALL-SC
 
 | Paquete                                      | Propósito                         |
 | -------------------------------------------- | --------------------------------- |
-| **neovim** (0.10+)                           | Editor de texto (0.10, 0.11, 0.12+) |
+| **neovim** (0.12+)                           | Editor de texto (0.12, 0.13+)     |
 | **git**                                      | Control de versiones              |
 | **tree-sitter-cli**                          | Compilador de analizadores sintácticos Treesitter |
 | **ripgrep**                                  | Búsqueda rápida de archivos       |

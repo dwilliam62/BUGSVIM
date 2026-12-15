@@ -226,8 +226,8 @@ ensure_neovim_supported() {
 
   local major minor patch
   read -r major minor patch <<<"$(parse_nvim_semver "$nvim_version")"
-  if [ "$major" -lt 10 ]; then
-    log_error "✗ NeoVim 0.10+ is required, but found: $nvim_version"
+  if [ "$major" -lt 12 ]; then
+    log_error "✗ NeoVim 0.12+ is required, but found: $nvim_version"
     log_warn "Please upgrade NeoVim: $( [ "$USE_BREW" -eq 1 ] && echo 'brew upgrade neovim' || echo 'sudo rpm-ostree upgrade' )"
     exit 1
   fi

@@ -35,8 +35,8 @@ ensure_neovim_supported() {
 
   local major minor patch
   read -r major minor patch <<<"$(parse_nvim_semver "$nvim_version")"
-  if [ "$major" -lt 10 ]; then
-    log_warn "⚠ NeoVim 0.10+ is recommended for this config (found: $nvim_version)"
+  if [ "$major" -lt 12 ]; then
+    log_warn "⚠ NeoVim 0.12+ is recommended for this config (found: $nvim_version)"
     log_warn "You can try newer packages from your Alpine branch (main/community/edge)."
   else
     log_success "✓ NeoVim version: $nvim_version (supported)"

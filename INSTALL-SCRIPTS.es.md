@@ -223,7 +223,7 @@ Cada script ejecuta los siguientes pasos en orden:
 ### Gentoo Linux (`installers/install-gentoo.sh`)
 
 **Características:**
-- Compatible con NeoVim 0.10, 0.11 y 0.12+.
+- Compatible con NeoVim 0.12 y 0.13+.
 - Utiliza Portage (`emerge`) y opcionalmente overlays como GURU.
 
 ---

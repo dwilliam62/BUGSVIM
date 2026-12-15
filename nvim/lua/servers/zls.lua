@@ -5,14 +5,12 @@
 --   > github : https://github.com/zigtools/zls
 -- ================================================================================================
 
---- @param capabilities table LSP client capabilities (typically from blink-cmp or similar)
 --- @return nil
-return function(capabilities)
+return function()
   vim.lsp.config('zls', {
     cmd = { 'zls' },
     filetypes = { 'zig', 'zir' },
     root_markers = { 'build.zig', 'build.zig.zon', 'zls.json', '.git' },
-    capabilities = capabilities,
     settings = {
       zls = {
         -- Keep diagnostics in zls and formatting in conform ('zig fmt'), so the

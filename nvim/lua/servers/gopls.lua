@@ -5,14 +5,12 @@
 --   > github : https://github.com/golang/tools/tree/master/gopls
 -- ================================================================================================
 
---- @param capabilities table LSP client capabilities (typically from blink-cmp or similar)
 --- @return nil
-return function(capabilities)
+return function()
   vim.lsp.config('gopls', {
     cmd = { 'gopls' },
     filetypes = { 'go', 'gomod', 'gowork', 'gotmpl' },
     root_markers = { 'go.work', 'go.mod', '.git' },
-    capabilities = capabilities,
     settings = {
       gopls = {
         completeUnimported = true,

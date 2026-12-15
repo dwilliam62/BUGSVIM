@@ -7,6 +7,24 @@
 
 # 🚧 **Unreleased**
 
+#### 📅 **Updated: Dec, 2026**
+
+- NeoVim 0.13 compatibility with NeoVim 0.12 support kept
+  - `nvim/lua/config/autocmds.lua`: `TextYankPost` highlight uses `vim.hl.hl_op` on NeoVim 0.13+ and falls back to `vim.hl.on_yank` on 0.12, removing the deprecated 0.13 call without dropping 0.12 support
+  - minimum NeoVim version raised to 0.12+ in `README.md`, `README.es.md`, `INSTALL.es.md`, `INSTALL-SCRIPTS.es.md`, `WARP.md`, and the version checks in all ten distro installers (Arch, Debian, Fedora, Gentoo, openSUSE, Alpine, Bazzite, FreeBSD, OpenBSD, NetBSD)
+  - verified with a NeoVim 0.12.6 tarball: options, autocmds, LSP keymaps, diagnostics and all server configs load, and shared capabilities merge into each server config
+- LSP capabilities centralized
+  - `nvim/lua/servers/init.lua` sets default capabilities merged with `blink.cmp` capabilities once through `vim.lsp.config('*', { capabilities = capabilities })`
+  - all 13 `nvim/lua/servers/*.lua` modules no longer accept a `capabilities` parameter or repeat the `capabilities = capabilities` field
+  - `WARP.md` updated for the new server pattern and corrected the LSP implementation key to `gI`
+- Diagnostics setup deduplicated
+  - removed the second `require('utils.diagnostics').setup()` call from `nvim/lua/plugins/nvim-lspconfig.lua`; setup remains in `nvim/lua/config/lazy.lua`
+- Lua cleanup and quality checks
+  - `nvim/lua/plugins/snacks.lua`: `vim.loop.fs_stat` -> `vim.uv.fs_stat`
+  - `nvim/lua/config/lazy.lua`: lazy bootstrap uses `vim.uv.fs_stat` directly
+  - `nvim/.luacheckrc`: added `dd` and `bt` globals, clearing the only luacheck warning
+  - formatted `nvim/lua/` with `stylua`; both `stylua --check lua/` and `luacheck lua/` pass with 0 warnings and 0 errors
+
 #### 📅 **Updated: Oct, 2026**
 
 - Installers reorganized: the per-distro drivers moved from the repo root into `installers/`, leaving `install.sh` as the single root entry point

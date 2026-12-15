@@ -201,7 +201,7 @@ See [INSTALL.md](./INSTALL.md) and [INSTALL-SCRIPTS.md](./INSTALL-SCRIPTS.md) fo
 
 | Package                                      | Purpose                           |
 | -------------------------------------------- | --------------------------------- |
-| **neovim** (0.10+)                           | Text editor (0.10, 0.11, 0.12+)   |
+| **neovim** (0.12+)                           | Text editor (0.12, 0.13+)         |
 | **git**                                      | Version control                   |
 | **tree-sitter-cli**                          | Treesitter parser compiler        |
 | **ripgrep**                                  | Fast file search                  |

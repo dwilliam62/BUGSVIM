@@ -113,7 +113,7 @@ pip3 install --user ruff pyright
 
 | Componente | Propósito |
 |------------|-----------|
-| **neovim** | Editor de texto (0.10, 0.11, 0.12+) |
+| **neovim** | Editor de texto (0.12, 0.13+) |
 | **git** | Control de versiones |
 | **tree-sitter-cli** | Compilador de analizadores sintácticos Treesitter |
 | **ripgrep, fd** | Búsqueda y navegación rápida de archivos |

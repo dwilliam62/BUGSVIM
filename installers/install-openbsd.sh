@@ -50,8 +50,8 @@ ensure_neovim_supported() {
 
   local major minor patch
   read -r major minor patch <<<"$(parse_nvim_semver "$nvim_version")"
-  if [ "$major" -lt 10 ]; then
-    log_error "✗ NeoVim 0.10+ is required, but found: $nvim_version"
+  if [ "$major" -lt 12 ]; then
+    log_error "✗ NeoVim 0.12+ is required, but found: $nvim_version"
     log_warn "Please upgrade NeoVim: doas pkg_add -u neovim"
     exit 1
   fi

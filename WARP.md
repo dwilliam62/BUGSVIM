@@ -4,7 +4,7 @@ This file provides guidance to WARP (warp.dev) when working with code in this re
 
 ## Project Overview
 
-This is **Tsukiyo NeoVim** (also referenced as **bugsvim**), a modern Lua-based NeoVim configuration using `lazy.nvim` as the plugin manager. The configuration targets NeoVim 0.10+ (including 0.11 and 0.12+) and provides a fully-featured development environment with LSP support, Treesitter highlighting/textobjects, auto-formatting, linting, debugging, UI utilities, and Git integration.
+This is **Tsukiyo NeoVim** (also referenced as **bugsvim**), a modern Lua-based NeoVim configuration using `lazy.nvim` as the plugin manager. The configuration targets NeoVim 0.12+ (including 0.13) and provides a fully-featured development environment with LSP support, Treesitter highlighting/textobjects, auto-formatting, linting, debugging, UI utilities, and Git integration.
 
 ## Architecture
 
@@ -69,7 +69,7 @@ The full-install path also runs `ensure_org_directory`, which creates `~/org` an
 LSP is managed through two layers:
 
 1. **`lua/servers/init.lua`**: Central orchestration
-   - Sets up default LSP capabilities and merges with `blink.cmp` capabilities.
+   - Sets shared LSP capabilities (default capabilities merged with `blink.cmp` capabilities) for all servers via `vim.lsp.config('*', ...)`.
    - Requires and initializes each language server module in `lua/servers/*.lua`.
    - Enables configured servers via `vim.lsp.enable()`.
 
@@ -125,7 +125,7 @@ LSP is managed through two layers:
 | `gd` | Go to definition |
 | `gD` | Go to declaration |
 | `gr` | Go to references |
-| `gi` / `gI` | Go to implementation |
+| `gI` | Go to implementation |
 | `gy` | Go to type definition |
 | `<leader>ca` | Code actions |
 | `<leader>rn` / `<leader>cR` | Rename symbol / file |
@@ -135,7 +135,7 @@ LSP is managed through two layers:
 ### Adding a New LSP Server
 
 1. Create a new file `lua/servers/<server_name>.lua` following existing server patterns.
-2. Export a function accepting `capabilities` that sets up the server.
+2. Export a function that calls `vim.lsp.config` with the server settings. Shared capabilities come from `vim.lsp.config('*', ...)` in `lua/servers/init.lua`, so no `capabilities` argument is needed.
 3. Import and initialize the server in `lua/servers/init.lua`.
 4. Add the server name to the `vim.lsp.enable()` table in `lua/servers/init.lua`.
 
