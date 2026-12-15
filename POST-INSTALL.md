@@ -152,6 +152,11 @@ installation problems:
 
 - `Snacks.dashboard: setup did not run` - snacks skips the dashboard when there is
   no UI attached (headless, `nvim --headless`).
+- `Snacks.image`, `Snacks.quickfile` and `Snacks.scope: setup {disabled}` -
+  these optional snacks modules are disabled on purpose in `snacks.lua`.
+- `which-key` overlapping keymaps warnings - informational only. Prefix mappings
+  from `mini.surround` (`s`), `mini.ai` (`a`/`i`), `mini.comment` (`gc`) and
+  native LSP (`gr*`) share prefixes by design.
 - `your terminal does not support the kitty graphics protocol` - only kitty,
   wezterm and ghostty support it; any other terminal reports this.
 - `Terminal: command failed: { "infocmp", "-L" }` - `TERM` is unset (typical for

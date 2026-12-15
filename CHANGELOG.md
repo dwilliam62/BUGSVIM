@@ -24,6 +24,10 @@
   - `nvim/lua/config/lazy.lua`: lazy bootstrap uses `vim.uv.fs_stat` directly
   - `nvim/.luacheckrc`: added `dd` and `bt` globals, clearing the only luacheck warning
   - formatted `nvim/lua/` with `stylua`; both `stylua --check lua/` and `luacheck lua/` pass with 0 warnings and 0 errors
+- `:checkhealth` cleanup
+  - disabled the unused Perl provider (`vim.g.loaded_perl_provider = 0`) so `:checkhealth` no longer warns about the missing `Neovim::Ext` Perl module
+  - `vim.pack` warning cleared by removing the empty local plugin directories (`~/.local/share/nvim/site/pack/core/opt` and `core`) that had no `nvim-pack-lock.json`
+  - `POST-INSTALL.md` now lists the intentional `Snacks.image`/`quickfile`/`scope` disabled messages and `which-key` overlapping-keymap warnings as expected output
 
 #### 📅 **Updated: Oct, 2026**
 
