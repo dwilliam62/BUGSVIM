@@ -1019,6 +1019,20 @@ update_config_from_repo() {
       tail -n 20 "$sync_log" | sed 's/^/    /' || true
     fi
     rm -f "$sync_log"
+
+    # 5. Rebuild treesitter parsers whose pinned grammar revision changed with
+    # the plugin update. nvim-treesitter's :TSUpdate is asynchronous and does
+    # not finish before a headless nvim exits, so wait for its task here.
+    log_info "Updating treesitter parsers (this can take a while)..."
+    local ts_log
+    ts_log="$(mktemp)"
+    if nvim --headless -c 'lua require("utils.treesitter").sync(nil, true)' -c 'qa!' >"$ts_log" 2>&1; then
+      log_success "✓ Treesitter parsers updated"
+    else
+      log_warn "⚠ 'TSUpdate' reported a problem; open nvim and run ':TSUpdate'"
+      tail -n 20 "$ts_log" | sed 's/^/    /' || true
+    fi
+    rm -f "$ts_log"
   else
     log_warn "⚠ nvim not found; run ':Lazy sync' manually once it is installed"
   fi

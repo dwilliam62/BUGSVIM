@@ -11,7 +11,12 @@ return {
     'nvim-treesitter/nvim-treesitter',
     branch = 'main',
     lazy = false,
-    build = ':TSUpdate',
+    -- ':TSUpdate' returns immediately: its update task is asynchronous, so a
+    -- headless 'Lazy sync' exits before the parsers are rebuilt and leaves
+    -- stale parsers behind after a plugin update. Wait for the task instead.
+    build = function()
+      require('utils.treesitter').sync(nil, true)
+    end,
     config = function()
       local parsers = {
         'c',
@@ -44,7 +49,10 @@ return {
       }
 
       require('nvim-treesitter').setup()
+      -- install() only adds missing parsers; sync() rebuilds ones whose pinned
+      -- grammar revision changed with the plugin, so queries cannot outrun parsers.
       require('nvim-treesitter').install(parsers)
+      require('utils.treesitter').sync(parsers)
 
       vim.api.nvim_create_autocmd('FileType', {
         pattern = parsers,

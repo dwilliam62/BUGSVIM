@@ -52,7 +52,7 @@ The root `install.sh` is the single entry point: it auto-detects the distributio
   - Installs any missing dependencies.
   - Runs full verification.
 - **Config Update Mode**: `bash install.sh -c` / `--update-config`
-  - Pulls the repo (`git pull --ff-only`), backs up `~/.config/nvim`, re-syncs it from `nvim/` (pruning entries no longer in the repo, dotfiles included), then runs `nvim --headless "+Lazy! sync" +qa` so new plugins are installed.
+  - Pulls the repo (`git pull --ff-only`), backs up `~/.config/nvim`, re-syncs it from `nvim/` (pruning entries no longer in the repo, dotfiles included), then runs `nvim --headless "+Lazy! sync" +qa` so new plugins are installed and updates installed treesitter parsers synchronously.
   - Use this after new plugins are added upstream; `-u` only re-syncs the local checkout and never removes files deleted in the repo.
 
 The full-install path also runs `ensure_org_directory`, which creates `~/org` and `~/org/refile.org` to match the org.nvim plugin spec (`org_directory`, `agenda_files`, `default_notes_file`). Drivers set `REPO_ROOT` to the repo root so `lib/common.sh` and `nvim/` resolve regardless of the current directory.

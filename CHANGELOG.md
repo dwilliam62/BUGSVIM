@@ -9,6 +9,11 @@
 
 #### 📅 **Updated: Dec, 2026**
 
+- Fixed stale treesitter parsers causing query errors and `noice.nvim` errors on `:`
+  - `nvim/lua/plugins/nvim-treesitter.lua`: `build = ':TSUpdate'` returned before the async update task finished, so headless `Lazy sync` exited before rebuilds completed; `build` now waits for `utils.treesitter.sync()`
+  - `nvim/lua/utils/treesitter.lua`: new `sync()` helper rebuilds parsers whose pinned grammar revision changed and force-reinstalls legacy parsers missing `parser-info/<lang>.revision` metadata (nvim-treesitter's `update()` asserts on those); the plugin config now calls it alongside `install(parsers)`, since `install(parsers)` only adds missing parsers and leaves old parser binaries behind after grammar revisions change, breaking `vim`/`sql` highlights, folds, injections and locals queries
+  - `lib/common.sh` `-c` / `--update-config` now runs a synchronous `utils.treesitter.sync()` after `Lazy sync` so installed parsers are rebuilt before the headless session exits
+  - verified by opening a Lua file and entering `:` under NeoVim 0.13: no query error and no `noice.nvim` error notifications
 - NeoVim 0.13 compatibility with NeoVim 0.12 support kept
   - `nvim/lua/config/autocmds.lua`: `TextYankPost` highlight uses `vim.hl.hl_op` on NeoVim 0.13+ and falls back to `vim.hl.on_yank` on 0.12, removing the deprecated 0.13 call without dropping 0.12 support
   - minimum NeoVim version raised to 0.12+ in `README.md`, `README.es.md`, `INSTALL.es.md`, `INSTALL-SCRIPTS.es.md`, `WARP.md`, and the version checks in all ten distro installers (Arch, Debian, Fedora, Gentoo, openSUSE, Alpine, Bazzite, FreeBSD, OpenBSD, NetBSD)
