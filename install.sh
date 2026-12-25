@@ -138,6 +138,26 @@ detect_system_distro() {
   echo "unknown"
 }
 
+# Human-readable name of the detected OS, used in log output so Ubuntu and
+# other derivatives are not reported as plain "debian".
+detect_os_display_name() {
+  if [ -f /etc/os-release ]; then
+    local pretty
+    pretty="$(grep -E '^PRETTY_NAME=' /etc/os-release | cut -d= -f2- | tr -d '"'\'' ' || true)"
+    if [ -n "$pretty" ]; then
+      echo "$pretty"
+      return 0
+    fi
+    local id
+    id="$(grep -E '^ID=' /etc/os-release | cut -d= -f2 | tr -d '"'\'' ' | tr '[:upper:]' '[:lower:]' || true)"
+    if [ -n "$id" ]; then
+      echo "$id"
+      return 0
+    fi
+  fi
+  return 1
+}
+
 main() {
   parse_common_args "$@"
 
@@ -151,7 +171,13 @@ main() {
     log_debug "Auto-detecting system distribution..."
     target_distro="$(detect_system_distro)"
     if [ "$target_distro" != "unknown" ]; then
-      log_info "Auto-detected system: ${GREEN}${target_distro}${NC}"
+      local os_name
+      os_name="$(detect_os_display_name || true)"
+      if [ -n "$os_name" ] && ! echo "${os_name}" | tr '[:upper:]' '[:lower:]' | grep -q "^${target_distro}$"; then
+        log_info "Auto-detected system: ${GREEN}${os_name}${NC} (using ${target_distro} installer)"
+      else
+        log_info "Auto-detected system: ${GREEN}${target_distro}${NC}"
+      fi
     fi
   fi
 

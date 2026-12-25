@@ -9,6 +9,10 @@
 
 #### 📅 **Updated: Dec, 2026**
 
+- `./install.sh` now reports the actual detected OS instead of only the installer key
+  - on Ubuntu and other derivatives the auto-detect line printed `Auto-detected system: debian`, which looked like a misdetection even though dispatching to the Debian/Ubuntu installer is intentional
+  - new `detect_os_display_name` helper in `install.sh` reads `PRETTY_NAME` (falling back to `ID`) from `/etc/os-release`, so Ubuntu now prints `Auto-detected system: Ubuntu <version> (using debian installer)`
+  - systems whose name already matches the installer key keep the original `Auto-detected system: <key>` message, and installer dispatch is unchanged
 - Fixed Fedora 44+ Node.js install failure (`nodejs` / `npm` conflict with the swappable `-bin` alternatives)
   - `installers/install-fedora.sh`: removed `nodejs` and `npm` from the dnf batch list and added `install_nodejs_npm`
   - if `node` and `npm` already work, it skips the install (Fedora 44+ usually has `nodejsXX-bin` already)
