@@ -144,21 +144,6 @@ Dentro de NeoVim, comprueba el estado de los servidores LSP y la salud general:
 
 ## Paquetes Opcionales Adicionales
 
-### Hyprland LSP (hyprls)
-
-**Arch Linux:**
-```bash
-yay -S hyprls
-# o si utilizas paru:
-paru -S hyprls
-```
-
-**Debian / Ubuntu / Fedora:**
-Compilar desde el código fuente con Go:
-```bash
-GOBIN="$HOME/.local/bin" go install github.com/hyprland-community/hyprls/cmd/hyprls@latest
-```
-
 ### Nix LSP (nil)
 
 **Arch Linux (AUR):**

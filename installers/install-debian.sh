@@ -45,42 +45,6 @@ ensure_neovim_supported() {
   log_success "✓ NeoVim version: $nvim_version (supported)"
 }
 
-build_hyprls() {
-  if command -v hyprls >/dev/null 2>&1; then
-    log_success "✓ hyprls already installed"
-    return 0
-  fi
-
-  local reply="n"
-  if [ -t 0 ] && [ "${INTERACTIVE:-y}" = "y" ]; then
-    read -p "Optional: Build hyprls (Hyprland LSP) from source? (y/n) " -n 1 -r
-    echo
-    reply="$REPLY"
-  fi
-
-  if [[ $reply =~ ^[Yy]$ ]]; then
-    log_info "Installing hyprls build dependencies..."
-    sudo apt-get install -y golang-go || true
-
-    if ! command -v go >/dev/null 2>&1; then
-      log_warn "⚠ Go compiler not found; skipping hyprls build"
-      FAILED_BUILD+=("hyprls")
-      return 0
-    fi
-
-    mkdir -p "$HOME/.local/bin"
-    log_info "Installing hyprls via go install..."
-    if GOBIN="$HOME/.local/bin" go install github.com/hyprland-community/hyprls/cmd/hyprls@latest 2>&1 | tee /tmp/hyprls-build.log; then
-      log_success "✓ hyprls installed to $HOME/.local/bin"
-    else
-      log_warn "⚠ hyprls build failed (see /tmp/hyprls-build.log)"
-      FAILED_BUILD+=("hyprls")
-    fi
-  else
-    log_info "Skipping optional hyprls build"
-  fi
-}
-
 # Debian/Ubuntu rename a couple of the tools this config uses:
 #   fd  -> fdfind (or fd-find), with the real 'fd' binary outside PATH in
 #          /usr/lib/cargo/bin
@@ -249,8 +213,6 @@ check_and_install_deps() {
     prettier \
     @fsouza/prettierd \
     vscode-langservers-extracted
-
-  build_hyprls
 
   update_treesitter_cli
 

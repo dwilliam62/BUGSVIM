@@ -18,7 +18,6 @@ require 'servers.rust_analyzer'()
 require 'servers.html'()
 require 'servers.cssls'()
 require 'servers.nil_ls'()
-require 'servers.hyprls'()
 require 'servers.gopls'()
 require 'servers.zls'()
 
@@ -34,7 +33,6 @@ vim.lsp.enable {
   'html',
   'cssls',
   'nil_ls',
-  'hyprls',
   'gopls',
   'zls',
 }

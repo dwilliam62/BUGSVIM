@@ -101,7 +101,6 @@ sudo apt-get install -y bat wl-clipboard || true
 # https://github.com/LuaLS/lua-language-server/releases
 
 echo "✓ Setup complete!"
-echo "Note: hyprls requires manual build from https://github.com/hyprwm/hyprland"
 ```
 
 ## Arch Linux
@@ -134,10 +133,9 @@ npm install -g @fsouza/prettierd vscode-langservers-extracted
 # AUR packages (requires yay/paru)
 if command -v yay &> /dev/null; then
   echo "Installing AUR packages..."
-  yay -S --noconfirm hyprls pyright alejandra
+  yay -S --noconfirm pyright alejandra
 else
   echo "⚠ yay not found. Install manually:"
-  echo "  - hyprls"
   echo "  - pyright"
   echo "  - alejandra"
 fi
@@ -202,10 +200,6 @@ nvim --headless -c 'checkhealth' -c 'qa'
 ```
 
 ## Troubleshooting
-
-**hyprls not found on Debian:**
-- Build from source: `git clone https://github.com/hyprwm/hyprland && cd hyprland && make hyprls`
-- Or skip if not using Hyprland configs
 
 **pyright/ruff not available:**
 - Install via pip: `pip3 install --user pyright ruff`
@@ -272,7 +266,6 @@ npm install -g bash-language-server @fsouza/prettierd vscode-langservers-extract
 pip3 install --user ruff pyright
 
 echo "✓ Setup complete!"
-echo "Note: hyprls requires manual build from https://github.com/hyprwm/hyprland"
 ```
 
 ## Next Steps

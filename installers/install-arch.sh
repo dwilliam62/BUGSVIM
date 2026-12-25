@@ -60,9 +60,6 @@ install_aur_packages() {
   # prettierd is deliberately absent: the upstream @fsouza/prettierd npm package
   # is already installed just above and the AUR PKGBUILD is flagged out-of-date.
   local aur_pkgs=(alejandra)
-  if ! command -v hyprls >/dev/null 2>&1; then
-    aur_pkgs+=(hyprls)
-  fi
 
   if [ -n "$aur_cmd" ]; then
     log_info "Installing AUR packages via $aur_cmd: ${aur_pkgs[*]}..."

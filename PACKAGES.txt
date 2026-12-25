@@ -94,7 +94,7 @@ sudo pacman -S --noconfirm \
   go gopls zig zls golangci-lint \
   lazygit bat wl-clipboard && \
 npm install -g @fsouza/prettierd vscode-langservers-extracted && \
-yay -S --noconfirm hyprls pyright alejandra
+yay -S --noconfirm pyright alejandra
 
 # nil (Nix LSP) is not in the Arch repos or the AUR: build it from source
 # https://github.com/oxalica/nil
@@ -121,7 +121,6 @@ LSP/Formatter by Language:
   HTML          → html-languageserver (via npm) + prettierd
   CSS           → cssls (via npm) + prettierd
   Nix           → nil + alejandra (Arch AUR / Debian: build)
-  Hyprland      → hyprls (Arch AUR / Debian: build from source)
   Bash          → bash-language-server + shfmt
   Rust          → rust_analyzer (via rustup) + clippy
   Go            → gopls + goimports/gofmt + golangci-lint
@@ -153,11 +152,6 @@ nvim --headless -c 'checkhealth' -c 'qa'
 COMMON ISSUES & FIXES
 ================================================================================
 
-Issue: "hyprls: command not found" (Debian)
-Solution: Build from source or skip if not using Hyprland configs
-  git clone https://github.com/hyprwm/hyprland
-  cd hyprland && make hyprls
-
 Issue: "npm packages not in PATH"
 Solution: Add to ~/.bashrc or ~/.zshrc:
   export PATH="$HOME/.npm/bin:$PATH"
@@ -169,7 +163,7 @@ Solution: Install via pip:
 Issue: "Arch: AUR packages missing"
 Solution: Install yay first:
   pacman -S yay
-  Then run: yay -S hyprls pyright alejandra
+  Then run: yay -S pyright alejandra
 
 
 ================================================================================

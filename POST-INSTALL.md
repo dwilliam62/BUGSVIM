@@ -8,7 +8,7 @@ The installer creates `~/org` (and an empty `~/org/refile.org`) if they do not e
 
 ## npm PATH Configuration
 
-The installation scripts configure npm to use `~/.npm-global` for user-level global packages to avoid permission issues, and install user-level binaries into `~/.local/bin`. **Both** directories need to be in your PATH - `~/.local/bin` is where `ruff`, `pyright`, `lua-language-server`, `hyprls`, the `fd` link (Debian/Ubuntu) and `tectonic` live.
+The installation scripts configure npm to use `~/.npm-global` for user-level global packages to avoid permission issues, and install user-level binaries into `~/.local/bin`. **Both** directories need to be in your PATH - `~/.local/bin` is where `ruff`, `pyright`, `lua-language-server`, the `fd` link (Debian/Ubuntu) and `tectonic` live.
 
 ### Verify npm Configuration
 
@@ -167,27 +167,6 @@ installation problems:
   `tectonic`/`pdflatex` as shown above.
 
 ## Optional: Install Additional Packages
-
-### Hyprland LSP (hyprls)
-
-**Arch:**
-```bash
-yay -S hyprls
-# or if using paru:
-paru -S hyprls
-```
-
-**Debian/Ubuntu:**
-Build from source:
-```bash
-git clone https://github.com/hyprwm/hyprland /tmp/hyprland
-cd /tmp/hyprland
-make hyprls
-sudo cp hyprls /usr/local/bin/
-```
-
-**Fedora:**
-Similar to Debian, build from source.
 
 ### Nix LSP (nil)
 

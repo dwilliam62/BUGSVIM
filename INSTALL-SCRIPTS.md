@@ -243,9 +243,8 @@ Each script performs the following steps in order:
 7. **Install Convenience Tools** - lazygit, bat, wl-clipboard (optional)
 8. **Install Global Packages** - npm packages (@fsouza/prettierd, vscode-langservers-extracted)
 9. **Install Python Packages** - pip packages (ruff, pyright)
-10. **Optional: Build hyprls** - Prompts to build Hyprland LSP from source (Debian/Fedora only)
-11. **Verify Installation** - Checks all components are installed and accessible
-12. **Create Org Directory** - Creates `~/org` and `~/org/refile.org` if missing, matching the org.nvim plugin's `org_directory` and `default_notes_file` opts (override with `ORG_DIRECTORY`)
+10. **Verify Installation** - Checks all components are installed and accessible
+11. **Create Org Directory** - Creates `~/org` and `~/org/refile.org` if missing, matching the org.nvim plugin's `org_directory` and `default_notes_file` opts (override with `ORG_DIRECTORY`)
 
 **Windows script notes (`install-windows.ps1`):**
 - Backs up `%LOCALAPPDATA%\nvim` and `%LOCALAPPDATA%\nvim-data`
@@ -261,7 +260,6 @@ Each script performs the following steps in order:
 
 - Supports both `yay` and `paru` AUR helpers
 - Automatically installs AUR packages if helper is found:
-  - hyprls
   - alejandra
 - Installs the AUR batch one package at a time when the batch fails, so a single unavailable name cannot block the rest
 - Installs `prettierd` from the upstream `@fsouza/prettierd` npm package rather than the out-of-date AUR PKGBUILD
@@ -279,15 +277,12 @@ Each script performs the following steps in order:
 
 **Features:**
 
-- Interactive option to build hyprls from source
-- Graceful fallback if hyprls build fails
 - Installs packages from debian repos + npm/pip for unavailable packages
 - Smart detection for packages not in standard repos
 
 **Prerequisites:**
 
 - `sudo` access
-- build-essential for hyprls compilation (optional)
 
 **Special Handling:**
 
@@ -299,7 +294,7 @@ Each script performs the following steps in order:
 - bash-language-server: installed via npm
 - nil (Nix LSP): attempts standard install, gracefully skips if unavailable
 
-**Installation Time:** ~8-15 minutes (depending on hyprls build)
+**Installation Time:** ~8-15 minutes
 
 ---
 
@@ -310,7 +305,6 @@ Each script performs the following steps in order:
 - Uses `dnf` package manager
 - Includes development-tools group
 - Initializes Rust toolchain automatically
-- Interactive hyprls build option
 
 **Prerequisites:**
 
@@ -327,7 +321,7 @@ Each script performs the following steps in order:
 - Installs `shfmt` from the vgaetera/extras COPR, falling back to a Go source build into `~/.local/bin` when that COPR has no build for the release
 - Installs packages with `--skip-unavailable`, so a name Fedora cannot resolve no longer aborts the whole `dnf` transaction
 
-**Installation Time:** ~8-15 minutes (depending on hyprls build)
+**Installation Time:** ~8-15 minutes
 
 ---
 
@@ -403,14 +397,6 @@ Install dependencies as well:
 .\install-windows.ps1 -InstallDeps
 ```
 
-### Skip hyprls build (Debian/Fedora)
-
-When prompted "Build hyprls from source? (y/n)", press 'n'
-
-### Build hyprls from source
-
-When prompted "Build hyprls from source? (y/n)", press 'y'
-
 ## Troubleshooting
 
 ### Script Exits with Distro Mismatch
@@ -444,15 +430,6 @@ Check the verification output at the end. You may need to:
 
    ```bash
    npm install -g @fsouza/prettierd vscode-langservers-extracted
-   ```
-
-4. **hyprls not available:**
-   Build from source:
-   ```bash
-   git clone https://github.com/hyprwm/hyprland /tmp/hyprland
-   cd /tmp/hyprland
-   make hyprls
-   sudo cp hyprls /usr/local/bin/
    ```
 
 ### Package not found errors on Debian/Ubuntu
@@ -591,8 +568,7 @@ If you encounter issues:
 The scripts respect these environment variables if set:
 
 ```bash
-# Disable interactive prompts (for hyprls build on Debian/Fedora)
-# Set to "n" to skip hyprls, "y" to build
+# Disable interactive prompts (e.g. config backup confirmation)
 INTERACTIVE=n bash installers/install-debian.sh
 
 # Set a custom npm prefix (if using custom npm setup)

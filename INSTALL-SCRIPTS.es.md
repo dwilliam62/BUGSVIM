@@ -177,9 +177,8 @@ Cada script ejecuta los siguientes pasos en orden:
 7. **Instalación de herramientas de conveniencia** - lazygit, bat, wl-clipboard (opcional)
 8. **Instalación de paquetes globales de npm** - paquetes npm (@fsouza/prettierd, vscode-langservers-extracted)
 9. **Instalación de paquetes Python** - paquetes pip (ruff, pyright)
-10. **Opcional: Compilación de hyprls** - Opción interactiva para compilar Hyprland LSP desde el código fuente
-11. **Verificación de la instalación** - Comprueba que todos los componentes estén instalados y accesibles en el PATH
-12. **Copia de la configuración** - Copia los archivos de configuración a `~/.config/nvim`
+10. **Verificación de la instalación** - Comprueba que todos los componentes estén instalados y accesibles en el PATH
+11. **Copia de la configuración** - Copia los archivos de configuración a `~/.config/nvim`
 
 **Modo de actualización (`-u` / `--update`):**
 - Comprueba e instala `tree-sitter-cli` si no está presente.
@@ -193,7 +192,6 @@ Cada script ejecuta los siguientes pasos en orden:
 **Características:**
 - Soporta asistentes de AUR tanto `yay` como `paru`.
 - Instala automáticamente paquetes de AUR si se detecta un asistente:
-  - hyprls
   - pyright
   - alejandra-bin
   - prettierd
@@ -203,7 +201,6 @@ Cada script ejecuta los siguientes pasos en orden:
 ### Debian/Ubuntu (`installers/install-debian.sh`)
 
 **Características:**
-- Opción interactiva para compilar hyprls desde el código fuente.
 - Instala paquetes desde los repositorios de Debian/Ubuntu + npm/pip para paquetes no disponibles en apt.
 
 ---

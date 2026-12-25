@@ -79,6 +79,30 @@ log_error() {
 }
 
 # ================================================================================================
+# Removed components
+# ================================================================================================
+# hyprls support was removed from bugsvim. Dependency (-d) and config (-c)
+# runs clean up the server config file and the binary the old installers added
+# to ~/.local/bin.
+remove_hyprls() {
+  local removed=0
+  local cfg="${HOME}/.config/nvim/lua/servers/hyprls.lua"
+  local bin="${HOME}/.local/bin/hyprls"
+
+  if [ -f "$cfg" ]; then
+    rm -f "$cfg"
+    removed=1
+  fi
+  if [ -e "$bin" ] || [ -L "$bin" ]; then
+    rm -f "$bin"
+    removed=1
+  fi
+  if [ "$removed" -eq 1 ]; then
+    log_info "Removed old hyprls files"
+  fi
+}
+
+# ================================================================================================
 # Privilege Helper
 # ================================================================================================
 
@@ -229,14 +253,13 @@ EOF
 #   zig, zls                        -> upstream release tarballs, because neither
 #                                      is a Go program and distro coverage is
 #                                      uneven
-# Everything lands in ~/.local/bin, the same drop-in location used for hyprls and
-# shfmt. Nothing here is fatal: a missing piece is reported as optional (○),
+# Everything lands in ~/.local/bin, the same drop-in location used for shfmt. Nothing here is fatal: a missing piece is reported as optional (○),
 # because the upstream zig/zls tarballs are glibc-only and Go is not installed on
 # every host. Set INSTALL_GO_ZIG=n to skip the step entirely.
 
 GO_ZIG_LOCAL_BIN="${HOME}/.local/bin"
 
-# 'go install' into ~/.local/bin, mirroring the hyprls/shfmt builds.
+# 'go install' into ~/.local/bin, mirroring the shfmt build.
 go_install_tool() {
   local module="$1" binary="$2"
 
@@ -599,6 +622,11 @@ parse_common_args() {
       ;;
     esac
   done
+
+  # Remove leftovers from the dropped hyprls server on dependency/config runs.
+  if [ "$DEPS_ONLY" -eq 1 ] || [ "$CONFIG_UPDATE" -eq 1 ]; then
+    remove_hyprls
+  fi
 }
 
 # ================================================================================================
@@ -1205,8 +1233,8 @@ configure_shell_path() {
   esac
 
   # Check both locations separately: an older install may have added
-  # ~/.npm-global/bin while ~/.local/bin (ruff, pyright, lua-language-server,
-  # hyprls, gopls, goimports, golangci-lint, zig, zls, and the linked fd) is
+  #   ~/.npm-global/bin while ~/.local/bin (ruff, pyright, lua-language-server,
+#   gopls, goimports, golangci-lint, zig, zls, and the linked fd) is
   # still missing from PATH.
   local need_npm=0
   local need_local=0

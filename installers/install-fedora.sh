@@ -42,6 +42,55 @@ dnf_install_packages() {
   install_packages_resilient "sudo $dnf_bin install -y $skip_flag" "$@"
 }
 
+# Fedora 44+ manages the unversioned node/npm symlinks with swappable
+# nodejsXX-bin / nodejsXX-npm-bin packages. The old meta packages 'nodejs' and
+# 'npm' then conflict with an installed nodejsXX-bin ("conflicts with
+# alternative-for(nodejs-bin)"), which makes the whole batch install fail.
+install_nodejs_npm() {
+  if command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1; then
+    log_success "✓ nodejs and npm already installed"
+    return 0
+  fi
+
+  local dnf_bin="dnf"
+  if command -v dnf5 >/dev/null 2>&1; then
+    dnf_bin="dnf5"
+  fi
+  local skip_flag="--skip-broken --setopt=strict=0"
+  if [ "$dnf_bin" = "dnf5" ]; then
+    skip_flag="--skip-unavailable"
+  fi
+
+  log_info "Installing Node.js and npm via ${dnf_bin}..."
+  # shellcheck disable=SC2086 # skip_flag holds multiple flags
+  if sudo "$dnf_bin" install -y $skip_flag nodejs npm; then
+    log_success "✓ nodejs and npm installed"
+    return 0
+  fi
+
+  # Fall back to the swappable -bin packages: prefer the version of any
+  # installed nodejsXX-bin, otherwise pick the newest available pair.
+  local bin_pkg=""
+  bin_pkg="$(rpm -qa 'nodejs[0-9]*-bin' 2>/dev/null | sed -n 's/^\(nodejs[0-9][0-9]*-bin\)[-0-9].*/\1/p' | sort -V | tail -n 1 || true)"
+  if [ -z "$bin_pkg" ]; then
+    bin_pkg="$("$dnf_bin" repoquery --available --qf '%{name}' 'nodejs[0-9]*-bin' 2>/dev/null |
+      grep -E '^nodejs[0-9]+-bin$' | sort -V | tail -n 1 || true)"
+  fi
+
+  if [ -n "$bin_pkg" ]; then
+    log_warn "⚠ nodejs/npm conflict with the -bin alternatives; installing ${bin_pkg} and ${bin_pkg%-bin}-npm-bin instead"
+    # shellcheck disable=SC2086
+    if sudo "$dnf_bin" install -y $skip_flag "$bin_pkg" "${bin_pkg%-bin}-npm-bin"; then
+      log_success "✓ nodejs and npm installed (${bin_pkg} alternatives)"
+      return 0
+    fi
+  fi
+
+  log_warn "⚠ Could not install Node.js/npm via dnf"
+  FAILED_PACKAGES+=("nodejs" "npm")
+  return 0
+}
+
 ensure_neovim_supported() {
   log_info "Checking NeoVim version..."
   if ! command -v nvim &>/dev/null; then
@@ -66,45 +115,9 @@ ensure_neovim_supported() {
   log_success "✓ NeoVim version: $nvim_version (supported)"
 }
 
-build_hyprls() {
-  if command -v hyprls >/dev/null 2>&1; then
-    log_success "✓ hyprls already installed"
-    return 0
-  fi
-
-  local reply="n"
-  if [ -t 0 ] && [ "${INTERACTIVE:-y}" = "y" ]; then
-    read -p "Optional: Build hyprls (Hyprland LSP) from source? (y/n) " -n 1 -r
-    echo
-    reply="$REPLY"
-  fi
-
-  if [[ $reply =~ ^[Yy]$ ]]; then
-    log_info "Installing hyprls build dependencies..."
-    sudo dnf install -y golang || true
-
-    if ! command -v go >/dev/null 2>&1; then
-      log_warn "⚠ Go compiler not found; skipping hyprls build"
-      FAILED_BUILD+=("hyprls")
-      return 0
-    fi
-
-    mkdir -p "$HOME/.local/bin"
-    log_info "Installing hyprls via go install..."
-    if GOBIN="$HOME/.local/bin" go install github.com/hyprland-community/hyprls/cmd/hyprls@latest 2>&1 | tee /tmp/hyprls-build.log; then
-      log_success "✓ hyprls installed to $HOME/.local/bin"
-    else
-      log_warn "⚠ hyprls build failed (see /tmp/hyprls-build.log)"
-      FAILED_BUILD+=("hyprls")
-    fi
-  else
-    log_info "Skipping optional hyprls build"
-  fi
-}
-
 # Fallback for `shfmt`: the vgaetera/extras COPR is the primary source, but COPR
 # builds can lag new Fedora releases, so build it from source with the Go
-# toolchain into ~/.local/bin (the same drop-in location used for hyprls).
+# toolchain into ~/.local/bin (the same drop-in location used for shfmt).
 install_shfmt() {
   if command -v shfmt >/dev/null 2>&1; then
     log_success "✓ shfmt already installed ($(shfmt --version 2>/dev/null || echo 'installed'))"
@@ -160,8 +173,6 @@ check_and_install_deps() {
     luarocks
     python3-devel
     python3-pip
-    nodejs
-    npm
     clang
     clang-tools-extra
     rust
@@ -182,6 +193,8 @@ check_and_install_deps() {
   # build for this release, the name is skipped instead of aborting the whole
   # transaction, and install_shfmt builds it from source below.
   dnf_install_packages "${dnf_pkgs[@]}" || true
+
+  install_nodejs_npm
 
   sudo dnf install -y luacheck 2>/dev/null || sudo dnf install -y lua-check 2>/dev/null || true
 
@@ -211,8 +224,6 @@ check_and_install_deps() {
     neovim
 
   install_shfmt
-
-  build_hyprls
 
   update_treesitter_cli
 

@@ -37,7 +37,6 @@ This configuration is forked from **[BUGSVIM](https://github.com/Abhra00/BUGSVIM
   - Rust (rust-analyzer)
   - Bash (bash-language-server)
   - HTML, CSS, Tailwind CSS
-  - Hyprland (hyprls)
   - Java (JDTLS)
 - **Enhanced diagnostics** with inline error messages, gutter signs, and floating windows
 - **Advanced code completion** via Blink Cmp with intelligent caching
@@ -223,7 +222,6 @@ See [INSTALL.md](./INSTALL.md) and [INSTALL-SCRIPTS.md](./INSTALL-SCRIPTS.md) fo
 | **html**                 | HTML                  | Npm                |
 | **cssls**                | CSS                   | Npm                |
 | **tailwindcss**          | Tailwind CSS          | Npm                |
-| **hyprls**               | Hyprland Config       | AUR / Manual build |
 | **JDTLS**                | Java                  | Npm                |
 
 ### Code Formatters

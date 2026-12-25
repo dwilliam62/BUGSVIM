@@ -43,42 +43,6 @@ ensure_neovim_supported() {
   log_success "✓ NeoVim version: $nvim_version (supported)"
 }
 
-build_hyprls() {
-  if command -v hyprls >/dev/null 2>&1; then
-    log_success "✓ hyprls already installed"
-    return 0
-  fi
-
-  local reply="n"
-  if [ -t 0 ] && [ "${INTERACTIVE:-y}" = "y" ]; then
-    read -p "Optional: Build hyprls (Hyprland LSP) from source? (y/n) " -n 1 -r
-    echo
-    reply="$REPLY"
-  fi
-
-  if [[ $reply =~ ^[Yy]$ ]]; then
-    log_info "Installing hyprls build dependencies..."
-    sudo zypper install -y go || true
-
-    if ! command -v go >/dev/null 2>&1; then
-      log_warn "⚠ Go compiler not found; skipping hyprls build"
-      FAILED_BUILD+=("hyprls")
-      return 0
-    fi
-
-    mkdir -p "$HOME/.local/bin"
-    log_info "Installing hyprls via go install..."
-    if GOBIN="$HOME/.local/bin" go install github.com/hyprland-community/hyprls/cmd/hyprls@latest 2>&1 | tee /tmp/hyprls-build.log; then
-      log_success "✓ hyprls installed to $HOME/.local/bin"
-    else
-      log_warn "⚠ hyprls build failed (see /tmp/hyprls-build.log)"
-      FAILED_BUILD+=("hyprls")
-    fi
-  else
-    log_info "Skipping optional hyprls build"
-  fi
-}
-
 check_and_install_deps() {
   echo -e "${BLUE}╔════════════════════════════════════════════════════════════════╗${NC}"
   echo -e "${BLUE}║   bugsvim - Checking and Installing Dependencies (openSUSE)    ║${NC}"
@@ -155,8 +119,6 @@ check_and_install_deps() {
     @fsouza/prettierd \
     vscode-langservers-extracted \
     neovim
-
-  build_hyprls
 
   update_treesitter_cli
 

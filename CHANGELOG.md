@@ -9,6 +9,17 @@
 
 #### 📅 **Updated: Dec, 2026**
 
+- Fixed Fedora 44+ Node.js install failure (`nodejs` / `npm` conflict with the swappable `-bin` alternatives)
+  - `installers/install-fedora.sh`: removed `nodejs` and `npm` from the dnf batch list and added `install_nodejs_npm`
+  - if `node` and `npm` already work, it skips the install (Fedora 44+ usually has `nodejsXX-bin` already)
+  - otherwise it tries `dnf install nodejs npm`; on failure it finds the installed `nodejsXX-bin` package and installs that version plus `nodejsXX-npm-bin`, or picks the newest available `nodejsXX-bin` from dnf
+  - fixes the error `installed package nodejs22-bin conflicts with alternative-for(nodejs-bin) provided by nodejs` that made the batch retry every package individually
+- Removed hyprls support
+  - deleted `nvim/lua/servers/hyprls.lua` and removed its require/enable entries from `nvim/lua/servers/init.lua`
+  - removed the interactive `build_hyprls` prompt and function from the Debian, Fedora and openSUSE installers
+  - removed `hyprls` from the Arch AUR package list
+  - removed hyprls from `README(.es).md`, `POST-INSTALL(.es).md`, `PACKAGES.txt`, `INSTALL.md`, `INSTALL-SCRIPTS(.es).md`
+  - new `remove_hyprls` helper in `lib/common.sh` runs on `-d` / `--deps` and `-c` / `--update-config` and deletes leftover `~/.config/nvim/lua/servers/hyprls.lua` and `~/.local/bin/hyprls` files; system packages (e.g. the AUR `hyprls` package) are not removed
 - Fixed stale treesitter parsers causing query errors and `noice.nvim` errors on `:`
   - `nvim/lua/plugins/nvim-treesitter.lua`: `build = ':TSUpdate'` returned before the async update task finished, so headless `Lazy sync` exited before rebuilds completed; `build` now waits for `utils.treesitter.sync()`
   - `nvim/lua/utils/treesitter.lua`: new `sync()` helper rebuilds parsers whose pinned grammar revision changed and force-reinstalls legacy parsers missing `parser-info/<lang>.revision` metadata (nvim-treesitter's `update()` asserts on those); the plugin config now calls it alongside `install(parsers)`, since `install(parsers)` only adds missing parsers and leaves old parser binaries behind after grammar revisions change, breaking `vim`/`sql` highlights, folds, injections and locals queries
